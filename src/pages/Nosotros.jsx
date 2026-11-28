@@ -41,81 +41,44 @@ export default function NosotrosPage() {
               <h3 className="text-xl font-bold mb-3 flex items-center" style={{ color: colors.rosa }}>
                 <div className="w-8 h-8 rounded-full flex items-center justify-center mr-3 bg-opacity-20" style={{ backgroundColor: colors.rosa }}><Target size={18} /></div> Misión
               </h3>
-              <p className="leading-relaxed" style={{ color: colors.textoGris }}>Proporcionar una atención integral y personalizada al adulto mayor, centrada en el trato humanizado y respetuoso. Buscamos promover su bienestar físico, mental y emocional en un entorno seguro.</p>
+              <p className="leading-relaxed" style={{ color: colors.textoGris }}>Ser una residencia que acoge y acompaña a personas adultas mayores, brinda una cálida atención respetuosa y profesional para favorecer una vida significativa y en plenitud. Reconocemos la individualidad, historia, derechos y necesidades de cada residente, promoviendo participación, bienestar, convivencia y felicidad en un entorno de cariño, confianza y respeto.</p>
             </div>
             <div className="p-6 border rounded-2xl shadow-sm bg-white" style={{ borderColor: colors.grisClaro }}>
               <h3 className="text-xl font-bold mb-3 flex items-center" style={{ color: colors.verdeTeal }}>
                 <div className="w-8 h-8 rounded-full flex items-center justify-center mr-3 bg-opacity-20" style={{ backgroundColor: colors.verdeTeal }}><Eye size={18} /></div> Visión
               </h3>
-              <p className="leading-relaxed" style={{ color: colors.textoGris }}>Ser la residencia líder y de mayor confianza en Costa Rica, reconocida por nuestra excelencia en el cuidado geriátrico, la transparencia con las familias y la calidad de nuestras instalaciones.</p>
+              <p className="leading-relaxed" style={{ color: colors.textoGris }}>Ser una institución líder y de reconocido prestigio en la atención de personas adultas mayores, distinguiéndonos por la excelencia de nuestros servicios, la preparación de nuestro equipo humano y una cultura basada en la empatía, el respeto y la vocación de servicio.</p>
             </div>
           </Reveal>
         </div>
       </div>
 
-      {/* SECCIÓN DEL PERSONAL */}
       <div className="mt-24 pt-16 border-t" style={{ borderColor: colors.grisClaro }}>
         <Reveal className="text-center mb-16">
-          <h2 className="text-sm font-bold tracking-wider uppercase mb-2" style={{ color: colors.rosa }}>Profesionales dedicados</h2>
-          <h2 className="text-3xl sm:text-4xl font-extrabold" style={{ color: colors.textoOscuro }}>Conozca a Nuestro Personal</h2>
-          <p className="mt-4 text-lg max-w-2xl mx-auto" style={{ color: colors.textoGris }}>Un equipo interdisciplinario apasionado por brindar calidad de vida, seguridad y mucho calor humano.</p>
+          <h2 className="text-sm font-bold tracking-wider uppercase mb-2" style={{ color: colors.rosa }}>Equipo interdisciplinario</h2>
+          <h2 className="text-3xl sm:text-4xl font-extrabold" style={{ color: colors.textoOscuro }}>Profesionales que cuidan integralmente</h2>
         </Reveal>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          {/* Dra. María Gómez */}
-          <Reveal className="bg-white rounded-3xl overflow-hidden shadow-sm border flex flex-col md:flex-row group hover:shadow-md transition" style={{ borderColor: colors.grisClaro }}>
-            <div className="md:w-2/5 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dra. Gómez" className="w-full h-full object-cover min-h-[300px] md:min-h-[100%] transform group-hover:scale-105 transition duration-700" />
-              <div className="absolute top-4 left-4 bg-white font-bold px-4 py-1.5 rounded-full shadow-md text-xs" style={{ color: colors.verdeTeal }}>Jefatura Médica</div>
-            </div>
-            <div className="md:w-3/5 p-8 lg:p-12 flex flex-col justify-center">
-              <h3 className="font-bold text-3xl mb-1" style={{ color: colors.textoOscuro }}>Dra. María Gómez</h3>
-              <p className="font-bold text-xl mb-4 flex items-center" style={{ color: colors.verdeTeal }}><Stethoscope className="mr-2" size={20} style={{ color: colors.rosa }} /> Médico Geriatra</p>
-              <p className="leading-relaxed mb-8 text-lg" style={{ color: colors.textoGris }}>Con más de 15 años de experiencia exclusiva en el cuidado del adulto mayor, la Dra. Gómez realiza valoraciones integrales al ingreso y lidera las visitas de control semanales. Su enfoque prioriza siempre la dignidad del residente.</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-medium text-sm" style={{ color: colors.textoOscuro }}>
-                <div className="flex items-start"><CheckCircle size={18} className="mr-2 shrink-0 mt-0.5" style={{ color: colors.rosa }} /> Valoración médica continua</div>
-                <div className="flex items-start"><CheckCircle size={18} className="mr-2 shrink-0 mt-0.5" style={{ color: colors.rosa }} /> Manejo de enfermedades crónicas</div>
-                <div className="flex items-start"><CheckCircle size={18} className="mr-2 shrink-0 mt-0.5" style={{ color: colors.rosa }} /> Control estricto de expedientes</div>
-                <div className="flex items-start"><CheckCircle size={18} className="mr-2 shrink-0 mt-0.5" style={{ color: colors.rosa }} /> Apoyo y guía a familiares</div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-6 md:grid-cols-2">
+          {[
+            ['Médico Geriatra', Stethoscope, ['Valoración médica integral', 'Diagnóstico y tratamiento', 'Supervisión de tratamientos farmacológicos', 'Prevención y promoción de la salud', 'Comunicación humanizada con las familias']],
+            ['Enfermería', Heart, ['Cuidado integral de la persona adulta mayor', 'Prevención y control de enfermedades', 'Administración y control de medicamentos', 'Atención de emergencias', 'Comunicación humanizada con las familias']],
+            ['Terapia Física', Activity, ['Valoración física y funcional', 'Programas de terapia física', 'Prevención de caídas y movilidad', 'Rehabilitación funcional', 'Atención a residentes con dependencia']],
+            ['Nutrición', Users, ['Valoración nutricional', 'Planes de alimentación individualizados', 'Planificación y elaboración de menús', 'Atención a necesidades alimentarias especiales', 'Prevención y seguimiento nutricional']]
+          ].map(([title, Icon, items]) => (
+            <Reveal key={title} className="rounded-3xl border bg-white p-8 shadow-sm" style={{ borderColor: colors.grisClaro }}>
+              <h3 className="mb-5 flex items-center text-2xl font-bold" style={{ color: colors.textoOscuro }}>
+                <Icon className="mr-3" size={24} style={{ color: colors.verdeTeal }} />{title}
+              </h3>
+              <div className="space-y-3">
+                {items.map((item) => (
+                  <div key={item} className="flex items-start text-sm font-medium" style={{ color: colors.textoGris }}>
+                    <CheckCircle size={18} className="mr-2 shrink-0 mt-0.5" style={{ color: colors.rosa }} />{item}
+                  </div>
+                ))}
               </div>
-            </div>
-          </Reveal>
-
-          {/* Carlos Ramírez */}
-          <Reveal delay={200} className="bg-white rounded-3xl overflow-hidden shadow-sm border flex flex-col md:flex-row-reverse group hover:shadow-md transition" style={{ borderColor: colors.grisClaro }}>
-            <div className="md:w-2/5 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1594824436998-efa5ab4cb879?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Enfermero Carlos" className="w-full h-full object-cover min-h-[300px] md:min-h-[100%] transform group-hover:scale-105 transition duration-700" />
-            </div>
-            <div className="md:w-3/5 p-8 lg:p-12 flex flex-col justify-center">
-              <h3 className="font-bold text-3xl mb-1" style={{ color: colors.textoOscuro }}>Carlos Ramírez</h3>
-              <p className="font-bold text-xl mb-4 flex items-center" style={{ color: colors.verdeTeal }}><Heart className="mr-2" size={20} style={{ color: colors.rosa }} /> Jefe de Enfermería</p>
-              <p className="leading-relaxed mb-8 text-lg" style={{ color: colors.textoGris }}>Carlos coordina nuestro grupo de enfermeros y asistentes, garantizando que cada residente reciba su tratamiento a tiempo y monitoreo de signos vitales. Su paciencia y sonrisa diaria lo convierten en una figura de confianza absoluta para los abuelos.</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-medium text-sm" style={{ color: colors.textoOscuro }}>
-                <div className="flex items-start"><CheckCircle size={18} className="mr-2 shrink-0 mt-0.5" style={{ color: colors.rosa }} /> Supervisión 24/7</div>
-                <div className="flex items-start"><CheckCircle size={18} className="mr-2 shrink-0 mt-0.5" style={{ color: colors.rosa }} /> Asistencia en higiene y movilidad</div>
-                <div className="flex items-start"><CheckCircle size={18} className="mr-2 shrink-0 mt-0.5" style={{ color: colors.rosa }} /> Administración de medicamentos</div>
-                <div className="flex items-start"><CheckCircle size={18} className="mr-2 shrink-0 mt-0.5" style={{ color: colors.rosa }} /> Respuesta a emergencias</div>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Ana Lucía Mora */}
-          <Reveal delay={400} className="bg-white rounded-3xl overflow-hidden shadow-sm border flex flex-col md:flex-row group hover:shadow-md transition" style={{ borderColor: colors.grisClaro }}>
-            <div className="md:w-2/5 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1582750433449-648ed127d09e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Fisioterapeuta Ana" className="w-full h-full object-cover min-h-[300px] md:min-h-[100%] transform group-hover:scale-105 transition duration-700" />
-            </div>
-            <div className="md:w-3/5 p-8 lg:p-12 flex flex-col justify-center">
-              <h3 className="font-bold text-3xl mb-1" style={{ color: colors.textoOscuro }}>Ana Lucía Mora</h3>
-              <p className="font-bold text-xl mb-4 flex items-center" style={{ color: colors.verdeTeal }}><Activity className="mr-2" size={20} style={{ color: colors.rosa }} /> Fisioterapeuta</p>
-              <p className="leading-relaxed mb-8 text-lg" style={{ color: colors.textoGris }}>Especialista en rehabilitación funcional. Ana diseña rutinas de movilidad adaptadas, evitando el deterioro físico y promoviendo la autonomía. Además, imparte gimnasia grupal recreativa que mantiene a los residentes motivados.</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-medium text-sm" style={{ color: colors.textoOscuro }}>
-                <div className="flex items-start"><CheckCircle size={18} className="mr-2 shrink-0 mt-0.5" style={{ color: colors.rosa }} /> Prevención de caídas</div>
-                <div className="flex items-start"><CheckCircle size={18} className="mr-2 shrink-0 mt-0.5" style={{ color: colors.rosa }} /> Terapias grupales e individuales</div>
-                <div className="flex items-start"><CheckCircle size={18} className="mr-2 shrink-0 mt-0.5" style={{ color: colors.rosa }} /> Mantenimiento del equilibrio</div>
-                <div className="flex items-start"><CheckCircle size={18} className="mr-2 shrink-0 mt-0.5" style={{ color: colors.rosa }} /> Estimulación psicomotriz</div>
-              </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          ))}
         </div>
       </div>
     </div>

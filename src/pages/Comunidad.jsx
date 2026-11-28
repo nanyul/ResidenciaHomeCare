@@ -33,35 +33,18 @@ export default function ComunidadPage() {
       </div>
 
       <div className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* MURO DE ACTIVIDADES RESTAURADO */}
+        {/* MURO DE ACTIVIDADES */}
         <Reveal className="text-center mb-16">
           <h2 className="text-sm font-bold tracking-wider uppercase mb-2" style={{ color: colors.rosa }}>Vida en el Hogar</h2>
           <h2 className="text-3xl sm:text-4xl font-extrabold" style={{ color: colors.textoOscuro }}>Muro de Actividades Recientes</h2>
         </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-24">
-          <Reveal className="bg-white rounded-3xl overflow-hidden shadow-sm border flex flex-col sm:flex-row group" style={{ borderColor: colors.grisClaro }}>
-            <div className="sm:w-2/5 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1527525443983-6e60c75fff46?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Cumpleaños" className="w-full h-full object-cover transform group-hover:scale-105 transition duration-500 min-h-[200px]" />
-            </div>
-            <div className="p-6 sm:w-3/5 flex flex-col justify-center">
-              <span className="inline-block px-3 py-1 bg-opacity-10 text-xs font-bold rounded-full w-fit mb-3" style={{ backgroundColor: colors.rosa, color: colors.rosa }}>Celebraciones</span>
-              <h4 className="font-bold text-xl mb-3 transition" style={{ color: colors.textoOscuro }}>Tarde de Cumpleaños Mensual</h4>
-              <p className="text-sm leading-relaxed" style={{ color: colors.textoGris }}>Este mes celebramos la vida de Don Carlos y Doña María con música en vivo (guitarra) y un delicioso pastel sin azúcar apto para todos nuestros residentes.</p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={200} className="bg-white rounded-3xl overflow-hidden shadow-sm border flex flex-col sm:flex-row group" style={{ borderColor: colors.grisClaro }}>
-            <div className="sm:w-2/5 relative overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Taller" className="w-full h-full object-cover transform group-hover:scale-105 transition duration-500 min-h-[200px]" />
-            </div>
-            <div className="p-6 sm:w-3/5 flex flex-col justify-center">
-              <span className="inline-block px-3 py-1 bg-opacity-10 text-xs font-bold rounded-full w-fit mb-3" style={{ backgroundColor: colors.verdeTeal, color: colors.verdeTeal }}>Talleres y Terapias</span>
-              <h4 className="font-bold text-xl mb-3 transition" style={{ color: colors.textoOscuro }}>Sesión de Arteterapia y Pintura</h4>
-              <p className="text-sm leading-relaxed" style={{ color: colors.textoGris }}>Una excelente mañana donde nuestros residentes expresaron su creatividad pintando mandalas, mejorando significativamente su motricidad fina y enfoque.</p>
-            </div>
-          </Reveal>
-        </div>
+        <Reveal className="mb-24 rounded-3xl border p-8 text-center" style={{ borderColor: colors.grisClaro, backgroundColor: `${colors.grisClaro}55` }}>
+          <h3 className="mb-3 text-2xl font-bold" style={{ color: colors.textoOscuro }}>Próximamente</h3>
+          <p className="mx-auto max-w-2xl leading-relaxed" style={{ color: colors.textoGris }}>
+            Compartiremos fotografías y actividades recientes de cumpleaños, talleres, celebraciones y encuentros comunitarios en la residencia.
+          </p>
+        </Reveal>
 
         <Reveal className="text-center mb-12">
           <h2 className="text-sm font-bold tracking-wider uppercase mb-2" style={{ color: colors.verdeTeal }}>Resolvemos tus dudas</h2>
@@ -69,10 +52,11 @@ export default function ComunidadPage() {
         </Reveal>
         <div className="space-y-4 max-w-4xl mx-auto">
           {[
-            { q: "¿Cuál es el proceso formal de admisión?", a: "Iniciamos con una visita guiada para que la familia conozca las instalaciones. Luego, nuestra Dra. Geriatra realiza una valoración médica del futuro residente para asegurar que podemos brindarle el cuidado específico que requiere. Finalmente, se completa la documentación legal." },
-            { q: "¿Cuáles son los horarios de visita para familiares?", a: "Fomentamos fuertemente la conexión familiar, por lo que tenemos un horario de visita abierto y flexible todos los días de 9:00 a.m. a 5:00 p.m. Recomendamos avisar con antelación si asisten en horas de alimentación." },
-            { q: "¿Qué artículos personales están permitidos traer?", a: "Los residentes pueden (y deben) traer ropa cómoda, zapatos seguros, artículos de higiene personal de su preferencia, fotografías familiares y objetos decorativos pequeños que les hagan sentir como en casa." },
-            { q: "¿Cómo manejan las emergencias médicas?", a: "Contamos con enfermería 24/7 altamente capacitada para estabilización inicial. Tenemos alianzas con servicios de ambulancia privada para traslados inmediatos a centros médicos y un protocolo estricto de comunicación urgente con familiares." }
+            { q: "¿Cuál es el proceso formal de admisión?", a: "Para el ingreso a la residencia es necesario una valoración con el médico geriatra de la institución." },
+            { q: "¿Cuáles son los horarios de visita?", a: "De lunes a domingo, de 9:00 a.m. a 11:30 a.m. y de 1:00 p.m. a 4:00 p.m., con cita previa." },
+            { q: "¿Qué actividades realizan las personas adultas mayores durante el día?", a: "Se realizan actividades recreativas, ocupacionales, físicas y sociales de acuerdo con las capacidades, preferencias y condiciones de cada persona adulta mayor." },
+            { q: "¿Mi familiar podrá participar en actividades religiosas o espirituales?", a: "Se respetan las creencias, valores y preferencias espirituales de cada persona, facilitando su participación cuando así lo desee y sea posible." },
+            { q: "¿Podemos sacar a nuestro familiar de la residencia para compartir en familia?", a: "Sí, siempre que se coordine previamente con la residencia y se consideren las condiciones de salud." }
           ].map((faq, i) => (
             <Reveal key={i} delay={i * 100}>
               <details className="rounded-2xl p-5 group cursor-pointer transition border border-transparent hover:border-gray-300" style={{ backgroundColor: colors.grisClaro }}>

@@ -35,7 +35,7 @@ export default function Chatbot() {
     try {
       const apiKey = "";
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-      const systemPrompt = "Eres el asistente virtual amable de Residencia Geriátrica Santa Clara Home Care en La Garita de Alajuela. Mantén respuestas muy breves, empáticas y orientadas a agendar una visita. No inventes precios.";
+      const systemPrompt = "Eres el asistente virtual de Residencia Geriátrica Santa Clara Home Care en La Garita de Alajuela. Usa un tono respetuoso, amable y profesional. Usa palabras como persona adulta mayor, residente y familia. No uses viejito, anciano, frágil ni abuelito. No menciones precios ni agendes citas. No atiendas ni cierres quejas o reclamos sin intervención humana. No determines si una persona adulta mayor puede ingresar ni brindes criterios profesionales. Si corresponde, recomienda comunicarse con 2433-1625 o 6102-2525, o con santaclarahc@gmail.com.";
       
       const payload = {
         contents: [{ role: "user", parts: [{ text: userMsg }] }],
@@ -49,7 +49,7 @@ export default function Chatbot() {
       if (data.candidates && data.candidates[0].content) {
         setMessages(prev => [...prev, { text: data.candidates[0].content.parts[0].text, sender: 'bot' }]);
       } else {
-        setMessages(prev => [...prev, { text: "Disculpe, ocurrió un error de red. Llámenos al 2433-0000.", sender: 'bot' }]);
+        setMessages(prev => [...prev, { text: "Disculpe, ocurrió un error de red. Puede comunicarse al 2433-1625 o al 6102-2525.", sender: 'bot' }]);
       }
     } catch (e) {
       setMessages(prev => [...prev, { text: "Lo siento, mi conexión falló. Por favor contáctenos mediante el formulario.", sender: 'bot' }]);

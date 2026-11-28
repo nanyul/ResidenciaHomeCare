@@ -1,9 +1,10 @@
 import residenceIllustration from '../../images/home2.jpeg';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   Heart, Home as HomeIcon, Menu, X, ArrowRight, Stethoscope, Activity, Users, Star,
   Plus, Send, MessageSquare, Info, CheckCircle, MapPin, Phone, Mail,
-  ChevronRight, Target, Eye, Apple, Puzzle, Search, Users as UsersIcon
+  Target, Eye, Apple, Puzzle, Search, Users as UsersIcon
 } from 'lucide-react';
 
 const colors = {
@@ -15,6 +16,32 @@ const colors = {
   textoGris: '#4A5568'
 };
 
+const testimonials = [
+  {
+    text: '"Estuvimos, estamos y seguimos muy agradecidos con el trato que recibió Clara Margareth Allison. Desde la primera semana vimos y sentimos el cambio en ella, al estar acompañada, cuidada y recibiendo las atenciones necesarias."',
+    author: "Francisco Hernández", role: "Familiar de residente", initials: "FH", color: colors.rosa
+  },
+  {
+    text: '"Nuestra querida amiga Clara Allison era residente por más de dos años. Como amigos y cuidadores profesionales estuvimos y estamos muy satisfechos con el cuidado que recibió. El hogar es sumamente limpio, ordenado y, más que todo, un hogar."',
+    author: "Lic. Jon Graham Mitchell", role: "Familiar de residente", initials: "JM", color: colors.verdeTeal
+  },
+  {
+    text: '"Estoy muy contenta de haber llevado a mi hermana a este hogar porque me siento tranquila por los cuidados que le brindan. Su salud ha mejorado y la atención del servicio es excelente."',
+    author: "Nora Kopper", role: "Hermana de residente", initials: "NK", color: colors.textoGris
+  },
+  {
+    text: '"Desde el momento en que mi abuelita ingresó al hogar nos hemos sentido muy en paz y agradecidos. Le han dado ese cuidado de calidad que mi abuelita se merece."',
+    author: "Raquel Díaz Jiménez", role: "Nieta de residente", initials: "RD", color: colors.rosa
+  },
+  {
+    text: '"Mi madre Daisy Salas recibió una atención muy profesional por parte del personal de cuidado. Siempre recibió respeto y cariño. Siempre estaré agradecido con todo el personal."',
+    author: "Hernan Esquivel", role: "Hijo de residente", initials: "HE", color: colors.verdeTeal
+  },
+  {
+    text: '"En la Residencia Geriátrica Santa Clara encontramos para nuestro padre un lugar seguro, con personas muy responsables, cariñosas y comprometidas con su bienestar. Como familia nos sentimos muy agradecidos por todas sus atenciones, calidez humana y apoyo. Un agradecimiento especial para la señora Lorna administradora del Hogar por todo el apoyo brindado durante la estancia de mi padre en ese lugar."',
+    author: "Silvia Castaing", role: "Hija de residente", initials: "SC", color: colors.textoGris
+  }
+];
 const Reveal = ({ children, delay = 0, className = "" }) => {
   return (
     <motion.div
@@ -30,18 +57,38 @@ const Reveal = ({ children, delay = 0, className = "" }) => {
 };
 
 export default function Home({ setPage }) {
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [isPointerOverCarousel, setIsPointerOverCarousel] = useState(false);
+  const [isCarouselFocused, setIsCarouselFocused] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const isCarouselPaused = isPointerOverCarousel || isCarouselFocused;
+  const visibleTestimonials = [
+    testimonials[activeTestimonial],
+    testimonials[(activeTestimonial + 1) % testimonials.length]
+  ];
+
+  useEffect(() => {
+    if (prefersReducedMotion || isCarouselPaused) return undefined;
+
+    const intervalId = window.setInterval(() => {
+      setActiveTestimonial((current) => (current + 1) % testimonials.length);
+    }, 6000);
+
+    return () => window.clearInterval(intervalId);
+  }, [isCarouselPaused, prefersReducedMotion]);
+
   return (
     <div className="w-full">
       {/* Hero Section */}
       <div className="residence-hero relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 flex flex-col lg:flex-row items-center">
           <Reveal className="w-full lg:w-1/2 pr-0 lg:pr-12 text-center lg:text-left z-10">
-            <p className="mb-3 text-sm font-bold uppercase tracking-wider text-teal-800">Residencia en La Garita, Alajuela</p>
+            <p className="mb-3 text-sm font-bold uppercase tracking-wider text-teal-800">Residencia Geriátrica en La Garita, Alajuela</p>
             <h1 className="residence-title mb-4">
-              Cuidado cercano, <em>como en casa.</em>
+              Calidez que acoge, <em>respeto que dignifica.</em>
             </h1>
             <p className="mt-4 text-lg sm:text-xl mb-8 leading-relaxed" style={{ color: colors.textoGris }}>
-              En Santa Clara Home Care acompañamos a personas adultas mayores con atención personalizada y enfermería 24/7 en La Garita, Alajuela.
+              Un hogar donde la calidez, el respeto y la dignidad son parte de cada cuidado.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <button onClick={() => setPage('contacto')} className="px-8 py-3 font-bold rounded-full text-white transition shadow-lg hover:-translate-y-1" style={{ backgroundColor: "#245d53" }}>
@@ -71,7 +118,7 @@ export default function Home({ setPage }) {
             <h2 className="text-sm font-bold tracking-wider uppercase mb-2" style={{ color: colors.rosa }}>Nuestra Misión</h2>
             <h3 className="text-3xl sm:text-4xl font-extrabold mb-6" style={{ color: colors.textoOscuro }}>Atención centrada en el corazón</h3>
             <p className="text-lg mb-6 leading-relaxed" style={{ color: colors.textoGris }}>
-              Nuestra misión es proporcionar una atención integral y personalizada al adulto mayor, enfocada en el trato humanizado y respetuoso. Fomentamos la autonomía y la creación de un verdadero ambiente familiar en un entorno seguro y rodeado de naturaleza.
+              Creemos que la vida merece ser vivida en plenitud, con cariño y respeto. Por eso, brindamos experiencias que fortalecen un trato digno, vínculos afectivos, participación y felicidad.
             </p>
             <button onClick={() => setPage('nosotros')} className="font-bold text-lg transition flex items-center" style={{ color: colors.verdeTeal }} onMouseOver={(e) => e.currentTarget.style.color = colors.rosa} onMouseOut={(e) => e.currentTarget.style.color = colors.verdeTeal}>
               Conocer a nuestro equipo <ArrowRight className="ml-2" size={20} />
@@ -111,7 +158,7 @@ export default function Home({ setPage }) {
         </div>
       </div>
 
-      {/* Carrusel de Testimonios Animado (Motion) */}
+      {/* Carrusel de testimonios */}
       <div className="py-20 relative overflow-hidden" style={{ backgroundColor: colors.blanco }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center mb-12">
@@ -119,84 +166,103 @@ export default function Home({ setPage }) {
             <h3 className="text-3xl sm:text-4xl font-extrabold" style={{ color: colors.textoOscuro }}>Lo que dicen nuestras familias</h3>
           </Reveal>
 
-          <Reveal className="relative cursor-grab active:cursor-grabbing">
-            <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-              {[
-                {
-                  text: '"El personal aquí es como una familia. Sabemos que nuestra madre está segura, feliz y rodeada de amor. Las instalaciones son hermosas."',
-                  author: "María C.", role: "Hija de residente", initials: "MC", color: colors.rosa
-                }, {
-                  text: '"La comunicación médica es excelente. Nos avisan de cada detalle y los fisioterapeutas han logrado que mi abuelo vuelva a caminar con confianza."',
-                  author: "Jorge R.", role: "Familiar", initials: "JR", color: colors.verdeTeal
-                }, {
-                  text: '"Los jardines son amplios y el clima de La Garita es perfecto. Me encanta ver las fotos de las actividades que realizan todas las semanas."',
-                  author: "Silvia L.", role: "Familiar", initials: "SL", color: colors.textoGris
+          <Reveal>
+            <div
+              className="mx-auto max-w-5xl"
+              onMouseEnter={() => setIsPointerOverCarousel(true)}
+              onMouseLeave={() => setIsPointerOverCarousel(false)}
+              onFocus={() => setIsCarouselFocused(true)}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                  setIsCarouselFocused(false);
                 }
-              ].map((testimonial, idx) => (
-                <motion.div
-                  key={idx}
-                  whileHover={{ scale: 1.03, y: -5 }}
-                  className="snap-center shrink-0 w-[85vw] sm:w-80 md:w-96 p-8 rounded-3xl border flex flex-col justify-between shadow-sm transition-shadow hover:shadow-lg"
-                  style={{ backgroundColor: `${testimonial.color}10`, borderColor: `${testimonial.color}30` }}
-                >
-                  <div>
-                    <div className="flex mb-4 text-sm" style={{ color: testimonial.color }}>
-                      {[1, 2, 3, 4, 5].map(star => <Star key={star} size={16} fill="currentColor" />)}
-                    </div>
-                    <p className="font-medium italic mb-6 text-lg" style={{ color: colors.textoOscuro }}>{testimonial.text}</p>
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-12 h-12 rounded-full flex items-center justify-center font-bold text-white text-xl shadow-sm" style={{ backgroundColor: testimonial.color }}>
-                      {testimonial.initials}
-                    </div>
-                    <div className="ml-4">
-                      <p className="font-bold" style={{ color: colors.textoOscuro }}>{testimonial.author}</p>
-                      <p className="text-sm" style={{ color: colors.textoGris }}>{testimonial.role}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
+              }}
+            >
+              <div aria-live={isCarouselPaused ? "polite" : "off"} aria-atomic="true">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={activeTestimonial}
+                    initial={{ opacity: 0, x: prefersReducedMotion ? 0 : 24 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: prefersReducedMotion ? 0 : -24 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.35 }}
+                    role="group"
+                    aria-roledescription="diapositiva"
+                    className="grid gap-6 md:grid-cols-2"
+                  >
+                    {visibleTestimonials.map((testimonial, index) => (
+                      <article
+                        key={testimonial.author}
+                        role="group"
+                        aria-roledescription="testimonio"
+                        aria-label={`${testimonial.author}, ${activeTestimonial + index + 1 > testimonials.length ? 1 : activeTestimonial + index + 1} de ${testimonials.length}`}
+                        className={`${index === 1 ? "hidden md:block" : ""} min-h-72 h-full rounded-3xl border p-8 shadow-sm sm:p-10`}
+                        style={{ backgroundColor: `${testimonial.color}10`, borderColor: `${testimonial.color}30` }}
+                      >
+                        <div className="mb-5 flex" role="img" aria-label="5 estrellas">
+                          {[1, 2, 3, 4, 5].map((star) => <Star key={star} size={16} fill="currentColor" style={{ color: testimonial.color }} aria-hidden="true" />)}
+                        </div>
+                        <p className="mb-8 text-lg font-medium italic leading-relaxed" style={{ color: colors.textoOscuro }}>{testimonial.text}</p>
+                        <div className="flex items-center">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-full text-xl font-bold text-white shadow-sm" style={{ backgroundColor: testimonial.color }}>
+                            {testimonial.initials}
+                          </div>
+                          <div className="ml-4">
+                            <p className="font-bold" style={{ color: colors.textoOscuro }}>{testimonial.author}</p>
+                            <p className="text-sm" style={{ color: colors.textoGris }}>{testimonial.role}</p>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              <div className="mt-6 flex justify-center gap-2" role="group" aria-label="Seleccionar testimonio">
+                {testimonials.map((testimonial, index) => (
+                  <button
+                    key={testimonial.author}
+                    type="button"
+                    onClick={() => setActiveTestimonial(index)}
+                    className={`h-2.5 rounded-full transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${activeTestimonial === index ? "w-7 bg-teal-700" : "w-2.5 bg-slate-300 hover:bg-slate-400"}`}
+                    aria-label={`Ver testimonio ${index + 1}`}
+                    aria-current={activeTestimonial === index ? "true" : undefined}
+                  />
+                ))}
+              </div>
             </div>
           </Reveal>
         </div>
       </div>
 
-      {/* Sección de Estadísticas */}
+      {/* Aspectos esenciales del cuidado */}
       <div className="py-20 bg-grisClaro">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row justify-between items-center gap-8">
             <div className="flex-1 text-center lg:text-left">
               <h2 className="text-3xl sm:text-4xl font-extrabold mb-6" style={{ color: colors.textoOscuro }}>
-                Números que hablan por sí solos
+                Cuidado permanente y respetuoso
               </h2>
               <p className="text-lg text-textoGris max-w-xl lg:max-none">
-                Años cuidando a quienes más quieres, con la calidez y profesionalismo que tu familia merece.
+                Atención profesional centrada en las necesidades, preferencias y dignidad de cada residente.
               </p>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8 lg:mt-0">
               <div className="text-center p-6 rounded-3xl bg-verdeTeal/5 hover:bg-verdeTeal/10 transition-all duration-300">
-                <div className="text-4xl md:text-5xl font-extrabold mb-2" style={{ color: colors.verdeTeal }}>
-                  15+
-                </div>
-                <div className="text-textoGris text-sm">Años de experiencia</div>
-              </div>
-              <div className="text-center p-6 rounded-3xl bg-rosa/5 hover:bg-rosa/10 transition-all duration-300">
-                <div className="text-4xl md:text-5xl font-extrabold mb-2" style={{ color: colors.rosa }}>
-                  50+
-                </div>
-                <div className="text-textoGris text-sm">Residentes atendidos</div>
-              </div>
-              <div className="text-center p-6 rounded-3xl bg-verdeTeal/5 hover:bg-verdeTeal/10 transition-all duration-300">
-                <div className="text-4xl md:text-5xl font-extrabold mb-2" style={{ color: colors.verdeTeal }}>
-                  24/7
-                </div>
+                <div className="text-3xl md:text-4xl font-extrabold mb-2" style={{ color: colors.verdeTeal }}>24 h</div>
                 <div className="text-textoGris text-sm">Enfermería</div>
               </div>
               <div className="text-center p-6 rounded-3xl bg-rosa/5 hover:bg-rosa/10 transition-all duration-300">
-                <div className="text-4xl md:text-5xl font-extrabold mb-2" style={{ color: colors.rosa }}>
-                  100%
-                </div>
-                <div className="text-textoGris text-sm">Ambiente familiar</div>
+                <div className="text-3xl md:text-4xl font-extrabold mb-2" style={{ color: colors.rosa }}>24 h</div>
+                <div className="text-textoGris text-sm">Supervisión</div>
+              </div>
+              <div className="text-center p-6 rounded-3xl bg-verdeTeal/5 hover:bg-verdeTeal/10 transition-all duration-300">
+                <div className="text-2xl md:text-3xl font-extrabold mb-2" style={{ color: colors.verdeTeal }}>Integral</div>
+                <div className="text-textoGris text-sm">Atención médica y funcional</div>
+              </div>
+              <div className="text-center p-6 rounded-3xl bg-rosa/5 hover:bg-rosa/10 transition-all duration-300">
+                <div className="text-2xl md:text-3xl font-extrabold mb-2" style={{ color: colors.rosa }}>Familiar</div>
+                <div className="text-textoGris text-sm">Ambiente cálido y seguro</div>
               </div>
             </div>
           </div>

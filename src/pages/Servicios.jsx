@@ -1,12 +1,15 @@
 import { Activity, Apple, ClipboardList, HeartPulse, Search, Stethoscope, Users } from 'lucide-react';
 
 const services = [
-  [Stethoscope, 'Medicina general', 'Valoraciones y seguimiento de la salud, con coordinación de consultas según cada caso.'],
-  [HeartPulse, 'Enfermería 24/7', 'Supervisión, apoyo en el cuidado diario y administración de medicamentos bajo indicación médica.'],
-  [Activity, 'Fisioterapia', 'Ejercicios adaptados para trabajar la movilidad, el equilibrio y la fuerza.'],
-  [Apple, 'Nutrición', 'Menús ajustados a las preferencias, necesidades nutricionales y texturas de cada residente.'],
-  [Users, 'Actividades sociorecreativas', 'Talleres, música y juegos para compartir y mantener intereses propios.'],
-  [ClipboardList, 'Planes personalizados', 'Una valoración inicial orienta el plan de cuidados y su seguimiento con la familia.'],
+  [Stethoscope, 'Residencia geriátrica', 'Alojamiento y atención integral en un ambiente familiar, seguro y acogedor.'],
+  [HeartPulse, 'Enfermería las 24 horas', 'Atención y cuidados de enfermería durante todo el día, orientados a las necesidades de los residentes.'],
+  [Stethoscope, 'Atención médica geriátrica', 'Valoración y seguimiento por médico especialista en la salud de las personas adultas mayores.'],
+  [Activity, 'Terapia física', 'Atención para mantener y mejorar la movilidad, fuerza, equilibrio, funcionalidad e independencia.'],
+  [Users, 'Terapia ocupacional', 'Actividades que favorecen la autonomía, las habilidades funcionales, la participación y el bienestar.'],
+  [Apple, 'Nutrición y alimentación completa', 'Alimentación supervisada por un profesional y orientada a las necesidades nutricionales de cada residente.'],
+  [ClipboardList, 'Supervisión las 24 horas', 'Acompañamiento y supervisión permanente para procurar la seguridad y el bienestar.'],
+  [HeartPulse, 'Atención individualizada', 'Cuidado cálido y profesional centrado en las capacidades, necesidades, preferencias y características de cada persona.'],
+  [ClipboardList, 'Limpieza y lavandería', 'Limpieza de las instalaciones y lavado y cuidado de las prendas personales y ropa de los residentes.'],
 ];
 
 const spaces = [
@@ -42,7 +45,7 @@ export default function Servicios({ openLightbox }) {
 
       <section id="galeria" className="scroll-mt-24 bg-teal-950 py-14 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-extrabold sm:text-4xl">Galería de instalaciones</h2>
+          <h2 className="text-3xl font-extrabold sm:text-4xl">Galería de nuestras instalaciones</h2>
           <p className="mb-6 mt-3 text-teal-100">Seleccione una imagen para ampliarla. Fotografías de referencia.</p>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {spaces.map(([title, desc, id]) => (
