@@ -1,6 +1,6 @@
 import residenceIllustration from '../../images/home2.jpeg';
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { animate, motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import {
   Heart, Home as HomeIcon, Menu, X, ArrowRight, Stethoscope, Activity, Users, Star,
   Plus, Send, MessageSquare, Info, CheckCircle, MapPin, Phone, Mail,
@@ -42,6 +42,32 @@ const testimonials = [
     author: "Silvia Castaing", role: "Hija de residente", initials: "SC", color: colors.textoGris
   }
 ];
+function HoursCounter({ color }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.5 });
+  const reduceMotion = useReducedMotion();
+  const [hours, setHours] = useState(0);
+
+  useEffect(() => {
+    if (!inView || reduceMotion) return;
+
+    const animation = animate(0, 24, {
+      duration: 1.2,
+      ease: 'easeOut',
+      onUpdate: (value) => setHours(Math.round(value)),
+    });
+
+    return () => animation.stop();
+  }, [inView, reduceMotion]);
+
+  return (
+    <div ref={ref} className="mb-2 text-3xl font-extrabold md:text-4xl" style={{ color }}>
+      <span className="sr-only">24 horas</span>
+      <span className="tabular-nums" aria-hidden="true">{reduceMotion ? 24 : hours} h</span>
+    </div>
+  );
+}
+
 const Reveal = ({ children, delay = 0, className = "" }) => {
   return (
     <motion.div
@@ -249,11 +275,11 @@ export default function Home({ setPage }) {
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8 lg:mt-0">
               <div className="text-center p-6 rounded-3xl bg-verdeTeal/5 hover:bg-verdeTeal/10 transition-all duration-300">
-                <div className="text-3xl md:text-4xl font-extrabold mb-2" style={{ color: colors.verdeTeal }}>24 h</div>
+                <HoursCounter color={colors.verdeTeal} />
                 <div className="text-textoGris text-sm">Enfermería</div>
               </div>
               <div className="text-center p-6 rounded-3xl bg-rosa/5 hover:bg-rosa/10 transition-all duration-300">
-                <div className="text-3xl md:text-4xl font-extrabold mb-2" style={{ color: colors.rosa }}>24 h</div>
+                <HoursCounter color={colors.rosa} />
                 <div className="text-textoGris text-sm">Supervisión</div>
               </div>
               <div className="text-center p-6 rounded-3xl bg-verdeTeal/5 hover:bg-verdeTeal/10 transition-all duration-300">

@@ -1,5 +1,5 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import { Stethoscope, Activity, Users, Star, CheckCircle, Target, Eye, Heart } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Activity, Apple, CheckCircle, Eye, Heart, Stethoscope, Target } from 'lucide-react';
 
 const colors = {
   blanco: '#FFFFFF',
@@ -25,6 +25,8 @@ const Reveal = ({ children, delay = 0, className = "" }) => {
 };
 
 export default function NosotrosPage() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <div className="w-full">
       <div className="residence-banner border-b px-4 py-16 text-center">
@@ -53,34 +55,48 @@ export default function NosotrosPage() {
         </div>
       </div>
 
-      <div className="mt-24 pt-16 border-t" style={{ borderColor: colors.grisClaro }}>
-        <Reveal className="text-center mb-16">
-          <h2 className="text-sm font-bold tracking-wider uppercase mb-2" style={{ color: colors.rosa }}>Equipo interdisciplinario</h2>
-          <h2 className="text-3xl sm:text-4xl font-extrabold" style={{ color: colors.textoOscuro }}>Profesionales que cuidan integralmente</h2>
-        </Reveal>
+      <section aria-labelledby="equipo-titulo" className="border-t border-teal-100 bg-[#f2f8f5] py-14 sm:pb-20 sm:pt-16 lg:pb-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 grid items-end gap-4 md:mb-10 md:grid-cols-[1.2fr_1fr] md:gap-10">
+            <h2 id="equipo-titulo" className="text-4xl font-extrabold leading-tight text-slate-800 lg:text-5xl">Nuestro equipo interdisciplinario</h2>
+            <p className="max-w-md leading-relaxed text-slate-700 md:justify-self-end">Conozca cómo contribuye cada área al cuidado diario de las personas residentes.</p>
+          </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-6 md:grid-cols-2">
-          {[
-            ['Médico Geriatra', Stethoscope, ['Valoración médica integral', 'Diagnóstico y tratamiento', 'Supervisión de tratamientos farmacológicos', 'Prevención y promoción de la salud', 'Comunicación humanizada con las familias']],
-            ['Enfermería', Heart, ['Cuidado integral de la persona adulta mayor', 'Prevención y control de enfermedades', 'Administración y control de medicamentos', 'Atención de emergencias', 'Comunicación humanizada con las familias']],
-            ['Terapia Física', Activity, ['Valoración física y funcional', 'Programas de terapia física', 'Prevención de caídas y movilidad', 'Rehabilitación funcional', 'Atención a residentes con dependencia']],
-            ['Nutrición', Users, ['Valoración nutricional', 'Planes de alimentación individualizados', 'Planificación y elaboración de menús', 'Atención a necesidades alimentarias especiales', 'Prevención y seguimiento nutricional']]
-          ].map(([title, Icon, items]) => (
-            <Reveal key={title} className="rounded-3xl border bg-white p-8 shadow-sm" style={{ borderColor: colors.grisClaro }}>
-              <h3 className="mb-5 flex items-center text-2xl font-bold" style={{ color: colors.textoOscuro }}>
-                <Icon className="mr-3" size={24} style={{ color: colors.verdeTeal }} />{title}
-              </h3>
-              <div className="space-y-3">
-                {items.map((item) => (
-                  <div key={item} className="flex items-start text-sm font-medium" style={{ color: colors.textoGris }}>
-                    <CheckCircle size={18} className="mr-2 shrink-0 mt-0.5" style={{ color: colors.rosa }} />{item}
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-          ))}
+          <div className="grid gap-5 md:grid-cols-2">
+            {[
+              ['Médico geriatra', Stethoscope, ['Valoración médica integral', 'Diagnóstico y tratamiento', 'Supervisión de tratamientos farmacológicos', 'Prevención y promoción de la salud', 'Comunicación humanizada con las familias']],
+              ['Enfermería', Heart, ['Cuidado integral de la persona adulta mayor', 'Prevención y control de enfermedades', 'Administración y control de medicamentos', 'Atención de emergencias', 'Comunicación humanizada con las familias']],
+              ['Terapia física', Activity, ['Valoración física y funcional', 'Programas de terapia física', 'Prevención de caídas y movilidad', 'Rehabilitación funcional', 'Atención a residentes con dependencia']],
+              ['Nutrición', Apple, ['Valoración nutricional', 'Planes de alimentación individualizados', 'Planificación y elaboración de menús', 'Atención a necesidades alimentarias especiales', 'Prevención y seguimiento nutricional']]
+            ].map(([title, Icon, items], index) => (
+              <motion.article
+                key={title}
+                className="residence-card overflow-hidden rounded-2xl transition-shadow hover:shadow-lg motion-reduce:transition-none"
+                initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: index * 0.09, ease: 'easeOut' }}
+                whileHover={reduceMotion ? undefined : { y: -5, transition: { duration: 0.2 } }}
+              >
+                <div className="flex items-center gap-4 border-b border-teal-100 bg-teal-50/75 px-5 py-4 sm:px-7">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal-800 text-white">
+                    <Icon size={23} aria-hidden="true" />
+                  </span>
+                  <h3 className="text-2xl font-extrabold text-slate-800">{title}</h3>
+                </div>
+                <ul role="list" className="space-y-2.5 px-5 py-5 leading-relaxed text-slate-700 sm:px-7">
+                  {items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <CheckCircle size={18} className="mt-1 shrink-0 text-rose-600" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.article>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
